@@ -78,11 +78,12 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'bd_restaurant_app_jc',
         'USER': 'postgres',
-        'TU_PASSWORD_AQUI': '1234',
+        'PASSWORD': 'TU_PASSWORD_AQUI',
         'HOST': 'localhost',
         'PORT': '5432',
     }
 }
+
 
 
 # Password validation

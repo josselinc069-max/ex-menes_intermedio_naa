@@ -1,69 +1,45 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carta del Restaurante</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="d-flex flex-column min-vh-100">
+{% extends 'gestion/base.html' %}
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-dark bg-dark mb-4">
-        <div class="container">
-            <span class="navbar-brand mb-0 h1">Restaurante Sabores del Perú</span>
-        </div>
-    </nav>
+{% block title %}Carta del Restaurante{% endblock %}
 
-    <!-- Contenido principal -->
-    <main class="container flex-grow-1">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2>Listado de Platos</h2>
-            <span class="badge bg-primary fs-6">Total de platos: {{ platos|length }}</span>
-        </div>
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Listado de Platos</h2>
+    <span class="badge bg-primary fs-6">Total de platos: {{ platos|length }}</span>
+</div>
 
-        <div class="table-responsive">
-            <table class="table table-striped table-hover table-bordered align-middle">
-                <thead class="table-dark">
-                    <tr>
-                        <th>#</th>
-                        <th>Nombre del Plato</th>
-                        <th>Precio (S/)</th>
-                        <th>Categoría / Estado</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for plato in platos %}
-                    <tr>
-                        <td>{{ forloop.counter }}</td>
-                        <td>{{ plato.nombre }}</td>
-                        <td>S/ {{ plato.precio|floatformat:2 }}</td>
-                        <td>
-                            {% if plato.precio > 20 %}
-                                <span class="badge bg-warning text-dark">Plato Especial (> S/ 20)</span>
-                            {% else %}
-                                <span class="badge bg-success">Plato Económico</span>
-                            {% endif %}
-                        </td>
-                    </tr>
-                    {% empty %}
-                    <tr>
-                        <td colspan="4" class="text-center text-muted py-4">
-                            No hay platos registrados en este momento.
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-light text-center text-muted py-3 mt-5 border-top">
-        <div class="container">
-            <small>Desarrollado por: Josselin Carita</small>
-        </div>
-    </footer>
-
-</body>
-</html>
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Nombre del Plato</th>
+                <th>Precio (S/)</th>
+                <th>Categoría / Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for plato in platos %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ plato.nombre }}</td>
+                <td>S/ {{ plato.precio|floatformat:2 }}</td>
+                <td>
+                    {% if plato.precio > 20 %}
+                        <span class="badge bg-warning text-dark">Plato Especial (> S/ 20)</span>
+                    {% else %}
+                        <span class="badge bg-success">Plato Económico</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center text-muted py-4">
+                    No hay platos registrados en este momento.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

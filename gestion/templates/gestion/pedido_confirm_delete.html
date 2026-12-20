@@ -1,0 +1,26 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Eliminar Pedido{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Confirmar Eliminación</h4>
+            </div>
+            <div class="card-body text-center py-4">
+                <p class="fs-5 mb-4">
+                    ¿Está seguro de que desea eliminar el pedido <strong>N.º {{ pedido.id|stringformat:"03d" }}</strong> del comensal <strong>{{ pedido.comensal.nombre }}</strong>?
+                </p>
+                
+                <form method="post" class="d-flex justify-content-center gap-3">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+                    <a href="{% url 'pedido_list' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

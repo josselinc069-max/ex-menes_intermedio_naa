@@ -1,0 +1,45 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Detalle del Pedido #{{ pedido.id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Detalle del Pedido N.º {{ pedido.id|stringformat:"03d" }}</h4>
+                <span class="badge bg-info text-dark">Fecha: {{ pedido.fecha|date:"d/m/Y" }}</span>
+            </div>
+            <div class="card-body">
+                <h5 class="text-primary border-bottom pb-2">Datos del Comensal</h5>
+                <ul class="list-unstyled mb-4">
+                    <li><strong>Nombre completo:</strong> {{ pedido.comensal.nombre }} {{ pedido.comensal.apellido }}</li>
+                    <li><strong>DNI:</strong> {{ pedido.comensal.dni }}</li>
+                </ul>
+
+                <h5 class="text-primary border-bottom pb-2">Datos del Mesero</h5>
+                <ul class="list-unstyled mb-4">
+                    <li><strong>Nombre:</strong> {{ pedido.mesero.nombre }}</li>
+                    <li><strong>Nacionalidad:</strong> {{ pedido.mesero.nacionalidad }}</li>
+                    <li><strong>Edad:</strong> {{ pedido.mesero.edad }} años</li>
+                </ul>
+
+                <h5 class="text-primary border-bottom pb-2">Datos del Plato</h5>
+                <ul class="list-unstyled mb-0">
+                    <li><strong>Plato:</strong> {{ pedido.plato.nombre }}</li>
+                    <li><strong>Precio:</strong> <span class="badge bg-success fs-6">S/ {{ pedido.plato.precio|floatformat:2 }}</span></li>
+                </ul>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <a href="{% url 'pedido_list' %}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Regresar al listado
+                </a>
+                <div>
+                    <a href="{% url 'pedido_update' pedido.pk %}" class="btn btn-warning">Editar</a>
+                    <a href="{% url 'pedido_delete' pedido.pk %}" class="btn btn-danger">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,24 +1,24 @@
-"""
-URL configuration for restaurante_project project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.1/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
 from django.urls import path
-from gestion.views import lista_platos
+from gestion.views import (
+    lista_platos,
+    estadisticas_pedidos,
+    PedidoListView,
+    PedidoDetailView,
+    PedidoCreateView,
+    PedidoUpdateView,
+    PedidoDeleteView,
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('platos/', lista_platos, name='lista_platos'),
+    
+    # Rutas de la Segunda Práctica
+    path('pedidos/estadisticas/', estadisticas_pedidos, name='estadisticas_pedidos'),
+    path('pedidos/', PedidoListView.as_view(), name='pedido_list'),
+    path('pedidos/<int:pk>/', PedidoDetailView.as_view(), name='pedido_detail'),
+    path('pedidos/crear/', PedidoCreateView.as_view(), name='pedido_create'),
+    path('pedidos/<int:pk>/editar/', PedidoUpdateView.as_view(), name='pedido_update'),
+    path('pedidos/<int:pk>/eliminar/', PedidoDeleteView.as_view(), name='pedido_delete'),
 ]
