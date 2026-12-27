@@ -1,8 +1,9 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django import forms
-from .models import Plato, Pedido
+from .models import Plato, Pedido, Mesero
+from .forms import MeseroForm
 
 # Vista de la Primera Práctica (conservada)
 def lista_platos(request):
@@ -76,3 +77,43 @@ class PedidoDeleteView(DeleteView):
     template_name = 'gestion/pedido_confirm_delete.html'
     context_object_name = 'pedido'
     success_url = reverse_lazy('pedido_list')
+
+# --- EXAMEN FINAL - PREGUNTA 2: Vistas Web para el modelo Mesero ---
+
+def mesero_list(request):
+    meseros = Mesero.objects.filter(nacionalidad__icontains='peruan').order_by('id')
+    return render(request, 'gestion/mesero_list.html', {'meseros': meseros})
+
+def mesero_create(request):
+    if request.method == 'POST':
+        form = MeseroForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('mesero_list')
+    else:
+        form = MeseroForm()
+    return render(request, 'gestion/mesero_form.html', {
+        'form': form,
+        'titulo': 'Registrar Nuevo Mesero'
+    })
+
+def mesero_update(request, pk):
+    mesero = get_object_or_404(Mesero, pk=pk)
+    if request.method == 'POST':
+        form = MeseroForm(request.POST, instance=mesero)
+        if form.is_valid():
+            form.save()
+            return redirect('mesero_list')
+    else:
+        form = MeseroForm(instance=mesero)
+    return render(request, 'gestion/mesero_form.html', {
+        'form': form,
+        'titulo': f'Actualizar Mesero: {mesero.nombre}'
+    })
+
+def mesero_delete(request, pk):
+    mesero = get_object_or_404(Mesero, pk=pk)
+    if request.method == 'POST':
+        mesero.delete()
+        return redirect('mesero_list')
+    return render(request, 'gestion/mesero_confirm_delete.html', {'mesero': mesero})

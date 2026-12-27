@@ -3,17 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Restaurante Sabores del Perú{% endblock %}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+    <title>Restaurante Sabores del Perú</title>
+    <!-- CDN de Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 bg-light">
 
-    <!-- Navbar conservado -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <!-- Navbar con Bootstrap 5 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
         <div class="container">
-            <a class="navbar-brand mb-0 h1" href="{% url 'pedido_list' %}">Restaurante Sabores del Perú</a>
+            <a class="navbar-brand fw-bold" href="{% url 'lista_platos' %}">🍽️ Restaurante Sabores del Perú</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -28,6 +27,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'estadisticas_pedidos' %}">Estadísticas ORM</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link active fw-semibold" href="{% url 'mesero_list' %}">Meseros</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -35,17 +37,18 @@
 
     <!-- Contenido principal -->
     <main class="container flex-grow-1">
-        {% block content %}{% endblock %}
+        {% block content %}
+        {% endblock %}
     </main>
 
-    <!-- Footer conservado -->
-    <footer class="bg-light text-center text-muted py-3 mt-5 border-top">
+    <!-- Footer con Bootstrap 5 -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
         <div class="container">
-            <small>Desarrollado por: Josselin Carita</small>
+            <small>Desarrollado por: Josselin Carita &copy; 2026 - Sistema de Gestión de Restaurante</small>
         </div>
     </footer>
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
+    <!-- JS de Bootstrap 5 -->
+    <script src="https://jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.bundle.min.js.cdn"></script>
 </body>
 </html>
